@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="../src/output.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="icon" type="image/x-icon" href="../images/logo.png" />
+  <title>ZyperA</title>
+</head>
+
+<body class="min-h-screen bg-gray-50 font-[poppins]">
+
+<header class="fixed w-full top-0 z-50 text-white bg-dark-secondary/90 backdrop-blur-md border-b border-white/5 px-37 py-4 flex items-center justify-between">
+
+  <a href="/" class="text-2xl font-black tracking-tight shrink-0">
+    Zyper<span class="text-primary">A</span>
+  </a>
+
+    <nav id="main-nav" class="hidden md:flex items-center gap-8 transition-all duration-300">
+      <div class="relative group">
+        <a href="/pages/product.html"
+          class="flex items-center gap-1 text-sm font-medium text-gray-400 hover:text-white transition">Product</a>
+        <div
+          class="absolute left-0 top-full mt-3 w-48 bg-dark-secondary border border-white/10 rounded-xl shadow-xl opacity-0 invisible translate-y-2 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 z-50">
+          <a href="/pages/product.html"
+            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-white/5 hover:text-white rounded-t-xl transition border-b border-white/10">
+            Semua Product
+          </a>
+          <a href="/pages/product.html?category=display"
+            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition">
+            Display Grafis
+          </a>
+          <a href="/pages/product.html?category=tablet"
+            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition">
+            Tablet Grafis
+          </a>
+          <a href="/pages/product.html?category=stylus"
+            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition">
+            Stylus
+          </a>
+          <a href="/pages/product.html?category=Accessories"
+            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-white/5 hover:text-white rounded-b-xl transition">
+            Accessories
+          </a>
+        </div>
+      </div>
+      <a href="#application" class="text-sm font-medium text-gray-400 hover:text-white transition">Application</a>
+      <a href="#artwork" class="text-sm font-medium text-gray-400 hover:text-white transition">Artwork</a>
+      <a href="#testi" class="text-sm font-medium text-gray-400 hover:text-white transition">Support</a>
+      <a href="#about" class="text-sm font-medium text-gray-400 hover:text-white transition">About</a>
+    </nav>
+
+  <form id="search-bar" class="absolute left-1/2 -translate-x-1/2 w-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out pointer-events-none">
+    <input id="search-input" type="text" placeholder="Cari produk..." class="bg-white text-gray-900 text-sm placeholder-gray-400 rounded-xl px-5 py-2.5 w-full focus:outline-none focus:ring-2 focus:ring-primary shadow-lg" />
+  </form>
+
+  <nav class="flex items-center gap-4 shrink-0">
+
+    <button id="search-toggle" class="text-gray-400 hover: transition" aria-label="Toggle search">
+      <iconify-icon id="search-icon" icon="flowbite:search-outline" class="text-xl flex items-center"></iconify-icon>
+    </button>
+
+    <a href="/pages/cart.html" class="relative top-0.5 text-gray-400 hover: transition">
+      <iconify-icon icon="lineicons:cart-2" class="text-2xl"></iconify-icon>
+    </a>
+
+    <nav id="nav-account" class="relative group">
+      <button class="flex items-center border-l-2 border-dark-primary pl-2 text-gray-400 hover: transition">
+        <iconify-icon icon="mdi:account-outline" class="text-2xl flex items-center"></iconify-icon>
+      </button>
+
+      <div class="absolute right-0 top-full mt-3 w-40 bg-dark-secondary border border-white/10 rounded-xl shadow-xl opacity-0 invisible translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0">
+        <a href="/pages/login.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-white/5 rounded-t-xl transition">
+          Login
+        </a>
+        <a href="/pages/signup.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-white/5 rounded-b-xl transition">
+          Sign Up
+        </a>
+      </div>
+    </nav>
+
+  </nav>
+
+</header>
+
+  <div class="max-w-5xl mx-auto px-4 pt-24 pb-4">
+    <nav class="text-sm text-gray-400 flex items-center gap-1 mb-4">
+      <a href="/" class="hover:text-primary transition">Beranda</a>
+      <span>/</span>
+      <span class="text-gray-600">Keranjang</span>
+    </nav>
+    <h1 class="text-2xl font-bold text-gray-900">Keranjang Belanja</h1>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 pb-16">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <div id="produk-keranjang" class="flex-1 flex flex-col gap-4"></div>
+      <div id="cart-summary" class="w-full lg:w-80 shrink-0"></div>
+    </div>
+  </main>
+
+    <footer class="bg-white-secondary/90 text-dark-primary border-t-4 border-dark-primary/30 pt-16 pb-6 px-6">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10">
+      <div>
+        <p class="text-xl font-black mb-3">Zyper<span class="text-primary">A</span></p>
+        <p class="text-gray-500 text-sm leading-relaxed">Presisi tanpa batas untuk kreativitas tanpa akhir.</p>
+      </div>
+      <div>
+        <p class="font-semibold  mb-4 text-sm uppercase tracking-wide">Produk</p>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="#">Display Grafis</a></li>
+          <li><a href="#">Tablet Grafis</a></li>
+          <li><a href="#">Stylus</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold  mb-4 text-sm uppercase tracking-wide">Support</p>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Panduan</a></li>
+          <li><a href="#">Garansi</a></li>
+          <li><a href="#">Kontak</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold  mb-4 text-sm uppercase tracking-wide">Perusahaan</p>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Karir</a></li>
+          <li><a href="#">Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t-2 border-dark-primary/10 mt-10 pt-6 text-center text-sm text-gray-600">
+      © 2026 ZyperA. All rights reserved.
+    </div>
+  </footer>
+  
+  <script src="/app/js/auth.js"></script>
+  <script>
+    authGuard();
+  </script>
+  <script src="/app/js/cart.js"></script>
+</body>
+</html>
